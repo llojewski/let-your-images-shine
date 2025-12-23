@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brand-Aligned Image Formatter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Internal utility</p>
+        <h1>Brand-Aligned Image Formatter</h1>
+        <p class="lede">
+          Upload any JPG or PNG and instantly get a 16:9, on-brand image ready for leadership decks.
+          Presets are opinionated so no design decisions are required.
+        </p>
+      </div>
+      <div class="status-pill" id="status-pill">Waiting for an image</div>
+    </header>
+
+    <section class="panel upload-panel">
+      <div class="control-group">
+        <label class="control-label" for="image-input">Upload image</label>
+        <p class="control-hint">Accepted: JPG or PNG, max 10MB. Landscape and portrait are both supported.</p>
+        <div class="input-row">
+          <input type="file" id="image-input" accept="image/png, image/jpeg" />
+          <button type="button" id="generate-button" class="primary" disabled>Generate</button>
+          <button type="button" id="download-button" class="ghost" disabled>Download 16:9</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label class="control-label" for="preset-select">Preset</label>
+          <p class="control-hint">Presets enforce fixed padding, alignment, and background rules.</p>
+          <select id="preset-select">
+            <option value="brandBackground">Image on Brand Background</option>
+            <option value="captioned">Image + Caption</option>
+            <option value="framed">Framed Image</option>
+          </select>
+        </div>
+        <div class="control-group" id="caption-group">
+          <label class="control-label" for="caption-input">Caption (optional)</label>
+          <p class="control-hint">Brand typography and alignment are enforced automatically.</p>
+          <input type="text" id="caption-input" maxlength="120" placeholder="Add a short caption" />
+        </div>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="preview-header">
+        <div>
+          <p class="eyebrow">Output</p>
+          <p class="control-hint">Deterministic 1920×1080 canvas with fixed brand spacing, corner radii, and alignment.</p>
+        </div>
+        <span class="badge">16:9 • 1920×1080</span>
+      </div>
+      <div class="canvas-wrapper">
+        <canvas id="output-canvas" width="1920" height="1080" aria-label="Formatted output preview"></canvas>
+      </div>
+    </section>
+
+    <section class="panel tokens-panel">
+      <div>
+        <p class="eyebrow">Brand tokens</p>
+        <p class="control-hint">These locked tokens drive backgrounds, padding, radius, and typography to keep outputs on-brand.</p>
+      </div>
+      <div class="token-grid" id="token-grid"></div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
